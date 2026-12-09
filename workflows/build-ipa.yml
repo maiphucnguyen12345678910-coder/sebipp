@@ -1,4 +1,4 @@
-name: Build unsigned IPA
+name: .github/workflows/build-ipa.yml
 
 on:
   push:
