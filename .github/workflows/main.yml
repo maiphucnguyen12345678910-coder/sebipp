@@ -1,0 +1,30 @@
+.github/workflows/main.yml
+
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project SEBLite.xcodeproj -scheme SEBLite \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qry SEBLite-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SEBLite-unsigned-ipa
+          path: SEBLite-unsigned.ipa
