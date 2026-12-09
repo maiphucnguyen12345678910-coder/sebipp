@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>startURL</key>
+	<string>https://example.com</string>
+	<key>quitURL</key>
+	<string></string>
+	<key>URLFilterEnable</key>
+	<true/>
+	<key>URLFilterRules</key>
+	<array>
+		<dict>
+			<key>active</key>
+			<true/>
+			<key>action</key>
+			<integer>1</integer>
+			<key>expression</key>
+			<string>^https?://([a-z0-9-]+\.)*example\.com</string>
+		</dict>
+		<dict>
+			<key>active</key>
+			<true/>
+			<key>action</key>
+			<integer>1</integer>
+			<key>expression</key>
+			<string>^https?://([a-z0-9-]+\.)*example\.org</string>
+		</dict>
+	</array>
+</dict>
+</plist>
